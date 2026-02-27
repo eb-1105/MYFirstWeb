@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ASTU Media |Adama</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================= ROOT & THEMING ================= */
+:root {
+  --bg-light-1: #ffbbf0;
+  --bg-light-2: #c4e0e5;
+  --bg-dark-1: #0f2027;
+  --bg-dark-2: #203a43;
+  --bg-dark-3: #2c5364;
+  
+  --glass-light: rgba(255, 255, 255, 0.3);
+  --glass-dark: rgba(10, 10, 10, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  
+  --text-light: #1a1a1a;
+  --text-dark: #ffffff;
+  
+  --accent1: #ff00cc; /* Neon Pink */
+  --accent2: #333399; /* Deep Blue */
+  --accent3: #00e5ff; /* Cyan */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  background-color: #000; /* Fallback */
+}
+
+/* ================= DARK MODE TOGGLE ================= */
+#mode { display: none; }
+
+.page {
+  min-height: 100vh;
+  color: var(--text-light);
+  /* Animated Light Mode Gradient */
+  background: linear-gradient(-45deg, var(--bg-light-1), var(--bg-light-2), #f5f7fb, #e0c3fc);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  transition: all 0.5s ease;
+}
+
+#mode:checked ~ .page {
+  color: var(--text-dark);
+  /* Animated Dark Mode Gradient */
+  background: linear-gradient(-45deg, var(--bg-dark-1), var(--bg-dark-2), var(--bg-dark-3), #000000);
+  background-size: 400% 400%;
+}
+
+/* ================= GLASSMORPHISM ================= */
+.glass {
+  background: var(--glass-light);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(55, 135, 31, 0.15);
+  transition: all 0.4s ease;
+}
+
+#mode:checked ~ .page .glass { background: var(--glass-dark); }
+
+.glass:hover { transform: translateY(-5px); box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25); }
+
+/* ================= TYPOGRAPHY & GRADIENTS ================= */
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent1), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+h2 { font-size: 2.5rem; margin-bottom: 2rem; text-align: center; }
+
+/* ================= NAVIGATION ================= */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-radius: 0 0 20px 20px;
+}
+
+nav .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; }
+
+nav ul { display: flex; gap: 20px; list-style: none; display: none; /* Hidden on mobile */ }
+@media(min-width: 768px) { nav ul { display: flex; } }
+
+nav a { color: inherit; text-decoration: none; font-weight: 600; transition: color 0.3s; }
+nav a:hover { color: var(--accent1); }
+
+.toggle { cursor: pointer; font-size: 24px; transition: 0.3s; }
+.toggle:hover { transform: rotate(20deg) scale(1.1); }
+
+/* ================= BUTTON ================= */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 40px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(45deg, var(--accent1), var(--accent2));
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.4s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--accent1); }
+/* ================= HERO SECTION ================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 { font-size: clamp(3rem, 6vw, 5rem); line-height: 1.2; margin-bottom: 10px; }
+
+.typing {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  border-right: 3px solid var(--accent1);
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 0 auto;
+  animation: typing 4s steps(40, end) infinite alternate, blink 0.7s infinite;
+}
+
+/* Audio Visualizer Effect in Hero */
+.visualizer {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 60px;
+  margin-top: 40px;
+}
+.bar {
+  width: 12px;
+  background: linear-gradient(to top, var(--accent2), var(--accent1), var(--accent3));
+  border-radius: 5px;
+  animation: bounce 0.5s ease infinite alternate;
+}
+.bar:nth-child(1) { animation-delay: 0.1s; }
+.bar:nth-child(2) { animation-delay: 0.3s; }
+.bar:nth-child(3) { animation-delay: 0.5s; height: 100%;}
+.bar:nth-child(4) { animation-delay: 0.2s; }
+.bar:nth-child(5) { animation-delay: 0.4s; }
+
+/* ================= LAYOUT & SECTIONS ================= */
+section { padding: 80px 10%; min-height: 50vh; display: flex; flex-direction: column; justify-content: center; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.card { padding: 40px 30px; text-align: center; }
+.card h3 { margin: 15px 0; font-size: 1.5rem; }
+.card p { opacity: 0.8; font-size: 0.95rem; }
+.icon { font-size: 3rem; margin-bottom: 15px; }
+
+/* Scroll Reveal Classes (Triggered by JS) */
+.hidden-scroll { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+.show-scroll { opacity: 1; transform: translateY(0); }
+
+/* ================= FLOATING WIDGETS ================= */
+/* Chatbot */
+.chatbot {
+  position: fixed; bottom: 30px; right: 30px; width: 300px; height: 380px;
+  padding: 20px; z-index: 100; animation: pop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.chat-header { font-weight: 800; font-size: 1.2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; margin-bottom: 10px; display: flex; justify-content: space-between;}
+.fake-msg { margin: 10px 0; padding: 12px; border-radius: 12px 12px 12px 0; background: rgba(0,0,0,0.1); font-size: 0.9rem; }
+#mode:checked ~ .page .fake-msg { background: rgba(255,255,255,0.1); }
+
+/* Music Player */
+.music-player {
+  position: fixed; bottom: 30px; left: 30px; width: 250px; padding: 15px;
+  z-index: 100; display: flex; align-items: center; gap: 15px;
+}
+.disc { width: 50px; height: 50px; border-radius: 50%; background: conic-gradient(var(--accent1), var(--accent2), var(--accent3), var(--accent1)); animation: spin 4s linear infinite; }
+.track-info h4 { font-size: 0.9rem; margin: 0; }
+.track-info p { font-size: 0.7rem; opacity: 0.7; margin: 0; }
+
+/* ================= ANIMATIONS ================= */
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { 50% { border-color: transparent } }
+@keyframes bounce { 0% { height: 20px; } 100% { height: 60px; } }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+</style>
+</head>
+
+<body>
+
+<input type="checkbox" id="mode">
+
+<div class="page">
+
+  <nav class="glass">
+    <a href="#" class="logo gradient-text">ASTU Media</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#audio">Audio</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <label for="mode" class="toggle" title="Toggle Dark/Light Mode">🌗</label>
+  </nav>
+
+  <section class="hero" id="home">
+    <h1><span class="gradient-text">Rhythm & lyrics</span></h1>
+    <div class="typing">Start your own music</div>
+    
+    <div class="visualizer">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+    
+    <button class="btn" onclick="alert('hello there😎!')">CLICK ME!</button>
+
+  </section>
+
+  <section id="about" class="hidden-scroll">
+    <h2 class="gradient-text">About ASTU Media</h2>
+    <div class="glass" style="padding: 40px; text-align: center; max-width: 800px; margin: 0 auto;">
+      <p style="font-size: 1.1rem; line-height: 1.8;">Born in the heart of ASTU, we are a digital collective blending technology, visual arts, and sound. We don't just build websites and media; we compose digital symphonies that resonate with your audience.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="gradient-text">What We Do</h2>
+    <div class="grid">
+      <div class="card glass hidden-scroll"><div class="icon">🎥</div><h3>Media Production</h3><p>Cinematic video editing and breathtaking visual effects.</p></div>
+      <div class="card glass hidden-scroll"><div class="icon">💻</div><h3>Web Design</h3><p>Immersive, fast, and responsive web experiences.</p></div>
+      <div class="card glass hidden-scroll"><div class="icon">📱</div><h3>Branding</h3><p>Crafting unique identities that stand out globally.</p></div>
+    </div>
+  </section>
+
+  <section id="audio">
+    <h2 class="gradient-text">Sound Engineering</h2>
+    <div class="grid">
+      <div class="card glass hidden-scroll"><div class="icon">🎧</div><h3>Beat Production</h3><p>Custom tracks tailored to your brand's energy.</p></div>
+      <div class="card glass hidden-scroll"><div class="icon">🎙️</div><h3>Podcast Setup</h3><p>Crystal clear audio mixing and mastering.</p></div>
+      <div class="card glass hidden-scroll"><div class="icon">🔊</div><h3>Sound Design</h3><p>Foley and effects for apps, games, and film.</p></div>
+    </div>
+  </section>
+
+  <section id="why-us">
+    <h2 class="gradient-text">Why ASTU Media?</h2>
+    <div class="grid">
+      <div class="card glass hidden-scroll"><h3>⚡ High Tempo</h3><p>We deliver fast, reliable, and optimized solutions.</p></div>
+      <div class="card glass hidden-scroll"><h3>✨ Perfect Pitch</h3><p>Flawless design accuracy and modern UI/UX.</p></div>
+      <div class="card glass hidden-scroll"><h3>🔒 Locked In</h3><p>Secure, scalable, and robust backend architectures.</p></div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2 class="gradient-text">Our Latest Hits</h2>
+    <div class="grid">
+      <div class="card glass hidden-scroll" style="height: 200px; display:flex; align-items:center; justify-content:center; background: url('https://source.unsplash.com/random/400x300/?concert') center/cover;"><h3>Project Alpha</h3></div>
+      <div class="card glass hidden-scroll" style="height: 200px; display:flex; align-items:center; justify-content:center; background: url('https://source.unsplash.com/random/400x300/?technology') center/cover;"><h3>Synth UI</h3></div>
+      <div class="card glass hidden-scroll" style="height: 200px; display:flex; align-items:center; justify-content:center; background: url('https://source.unsplash.com/random/400x300/?studio') center/cover;"><h3>Adama Beats</h3></div>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2 class="gradient-text">The Conductors</h2>
+    <div class="grid">
+      <div class="card glass hidden-scroll"><div style="font-size:4rem;">👩‍💻</div><h3>Ebawak</h3><p>Lead Developer</p></div>
+      <div class="card glass hidden-scroll"><div style="font-size:4rem;">🎧</div><h3>Wabi</h3><p>Audio Engineer</p></div>
+      <div class="card glass hidden-scroll"><div style="font-size:4rem;">🎨</div><h3>Gelan</h3><p>DJ Mixer</p></div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2 class="gradient-text">Fan Feedback</h2>
+    <div class="grid">
+      <div class="card glass hidden-scroll"><p>"ASTU Media turned our static site into a rhythmic masterpiece!"</p><h4>- TechCorp</h4></div>
+      <div class="card glass hidden-scroll"><p>"The sound design they provided elevated our entire brand."</p><h4>- Studio 54</h4></div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="glass hidden-scroll" style="padding: 50px; display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center;">
+      <div><h2 class="gradient-text" style="margin:0;">150+</h2><p>Projects Dropped</p></div>
+      <div><h2 class="gradient-text" style="margin:0;">10M+</h2><p>Streams Generated</p></div>
+      <div><h2 class="gradient-text" style="margin:0;">24/7</h2><p>Uptime</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="gradient-text"></h2>
+    <div class="grid">
+      <div class="card glass hidden-scroll"><h3>Backstage Passes</h3><h2 class="gradient-text"></h2><button class="btn" style="padding: 10px 20px;">Explore</button></div>
+      <div class="card glass hidden-scroll" style="border: 2px solid var(--accent1);"><h3>Label</h3><h2 class="gradient-text"></h2><p>Full Brand Production</p><button class="btn" style="padding: 10px 20px;">Explore</button></div>
+      <div class="card glass hidden-scroll"><h3>Festival</h3><h2 class="gradient-text">Custom</h2><p>Enterprise Solutions</p><button class="btn" style="padding: 10px 20px;">Explore</button></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="gradient-text"> Contact Us</h2>
+    <form class="glass hidden-scroll" style="max-width: 600px; margin: 0 auto; padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+      <input type="text" placeholder="Name" style="padding: 15px; border-radius: 10px; border:none; background: rgba(255,255,255,0.2); color: inherit; font-family: inherit" required>
+      <input type="email" placeholder="Email" style="padding: 15px; border-radius: 10px; border:none; background: rgba(255,255,255,0.2); color: inherit; font-family: inherit;" required>
+      <textarea rows="5" placeholder="comment" style="padding: 15px; border-radius: 10px; border:none; background: rgba(255,255,255,0.2); color: inherit; font-family: inherit;"></textarea>
+      <button onclick="alert('tada✌️✌️✌️you have submitted successfully')" type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <div class="music-player glass">
+    <div class="disc"></div>
+    <div class="track-info">
+      <h4>ASTU Beats</h4>
+      <p>Playing Now...</p>
+    </div>
+  </div>
+
+  <div class="chatbot glass">
+    <div class="chat-header"><span>ASTU Bot 🤖</span> <span>✕</span></div>
+    <div class="chat-body">
+      <div class="fake-msg">Hi! I’m ASTU Bot.</div>
+      <div class="fake-msg">Vibing with the design? How can I help you today?</div>
+      <div class="fake-msg">🚀 Let’s build something amazing!</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Intersection Observer to trigger CSS animations when scrolling
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show-scroll');
+        }
+      });
+    }, { threshold: 0.1 }); // Triggers when 10% of the item is visible
+
+    // Select all elements with the 'hidden-scroll' class and observe them
+    const hiddenElements = document.querySelectorAll('.hidden-scroll');
+    hiddenElements.forEach((el) => observer.observe(el));
+  });
+</script>
+
+</body>
+</html>
